@@ -1,0 +1,7 @@
+numpy
+pandas
+PuLP
+streamlit
+matplotlib
+pytest
+reportlab
