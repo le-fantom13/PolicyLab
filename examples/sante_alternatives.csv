@@ -1,0 +1,13 @@
+id;name;description;C1;C2;C3;C4
+S01;Zone Nord 1;;12;18;72;55
+S02;Zone Nord 2;;8;11;60;70
+S03;Zone Est 1;;15;25;85;40
+S04;Zone Est 2;;14;22;80;45
+S05;Zone Sud 1;;9;13;58;75
+S06;Zone Sud 2;;20;30;90;35
+S07;Zone Ouest 1;;7;9;50;80
+S08;Zone Ouest 2;;11;16;66;60
+S09;Périphérie centre;;18;28;70;85
+S10;Vallée;;10;12;77;30
+S11;Plateau;;16;20;74;50
+S12;Oasis;;6;7;68;25

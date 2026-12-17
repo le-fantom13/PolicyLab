@@ -1,0 +1,30 @@
+{
+  "id": "SANTE-01",
+  "name": "Implantation de centres de santé",
+  "description": "Cas d'usage fil rouge : choisir les sites de nouveaux centres de santé (données simulées).",
+  "criteria": [
+    {"id": "C1", "name": "Coût (millions)", "optimization": "minimize", "weight": 0.30},
+    {"id": "C2", "name": "Population couverte (milliers)", "optimization": "maximize", "weight": 0.30},
+    {"id": "C3", "name": "Impact social (0-100)", "optimization": "maximize", "weight": 0.25},
+    {"id": "C4", "name": "Accessibilité routière (0-100)", "optimization": "maximize", "weight": 0.15}
+  ],
+  "alternatives": [
+    {"id": "S01", "name": "Zone Nord 1", "values": {"C1": 12, "C2": 18, "C3": 72, "C4": 55}},
+    {"id": "S02", "name": "Zone Nord 2", "values": {"C1": 8, "C2": 11, "C3": 60, "C4": 70}},
+    {"id": "S03", "name": "Zone Est 1", "values": {"C1": 15, "C2": 25, "C3": 85, "C4": 40}},
+    {"id": "S04", "name": "Zone Est 2", "values": {"C1": 14, "C2": 22, "C3": 80, "C4": 45}},
+    {"id": "S05", "name": "Zone Sud 1", "values": {"C1": 9, "C2": 13, "C3": 58, "C4": 75}},
+    {"id": "S06", "name": "Zone Sud 2", "values": {"C1": 20, "C2": 30, "C3": 90, "C4": 35}},
+    {"id": "S07", "name": "Zone Ouest 1", "values": {"C1": 7, "C2": 9, "C3": 50, "C4": 80}},
+    {"id": "S08", "name": "Zone Ouest 2", "values": {"C1": 11, "C2": 16, "C3": 66, "C4": 60}},
+    {"id": "S09", "name": "Périphérie centre", "values": {"C1": 18, "C2": 28, "C3": 70, "C4": 85}},
+    {"id": "S10", "name": "Vallée", "values": {"C1": 10, "C2": 12, "C3": 77, "C4": 30}},
+    {"id": "S11", "name": "Plateau", "values": {"C1": 16, "C2": 20, "C3": 74, "C4": 50}},
+    {"id": "S12", "name": "Oasis", "values": {"C1": 6, "C2": 7, "C3": 68, "C4": 25}}
+  ],
+  "constraints": [
+    {"type": "budget", "id": "K1", "name": "Budget total", "criterion": "C1", "max": 60},
+    {"type": "threshold", "id": "K2", "name": "Couverture minimale", "criterion": "C2", "min": 80},
+    {"type": "exclusion", "id": "K3", "name": "Zones Est qui se chevauchent", "alternatives": ["S03", "S04"]}
+  ]
+}

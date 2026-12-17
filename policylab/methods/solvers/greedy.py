@@ -6,6 +6,7 @@ from policylab.core.constraint import BudgetConstraint
 from policylab.core.problem import Problem
 from policylab.core.scenario import Scenario, rank_scenarios
 from policylab.methods.base import Solver
+from policylab.methods.solvers.utils import validate_scores
 
 
 class GreedySolver(Solver):
@@ -25,7 +26,7 @@ class GreedySolver(Solver):
 
     def solve(self, problem: Problem, scores: Dict[str, float]) -> List[Scenario]:
         problem.validate()
-        self._validate_scores(problem, scores)
+        validate_scores(problem, scores)
 
         budgets = [c for c in problem.constraints if isinstance(c, BudgetConstraint)]
         orders = [
@@ -94,20 +95,3 @@ class GreedySolver(Solver):
                 selected = candidate
 
         return tuple(sorted(selected, key=lambda a: a.id))
-
-    @staticmethod
-    def _validate_scores(problem: Problem, scores: Dict[str, float]) -> None:
-        alternative_ids = {a.id for a in problem.alternatives}
-
-        missing = alternative_ids - set(scores)
-        if missing:
-            raise ValueError(f"Scores manquants pour les alternatives : {sorted(missing)}.")
-
-        for alternative_id in alternative_ids:
-            score = scores[alternative_id]
-            if isinstance(score, bool) or not isinstance(score, (int, float)):
-                raise ValueError(f"Le score de l'alternative '{alternative_id}' doit être numérique.")
-            if not math.isfinite(score) or score < 0:
-                raise ValueError(
-                    f"Le score de l'alternative '{alternative_id}' doit être un nombre positif ou nul."
-                )

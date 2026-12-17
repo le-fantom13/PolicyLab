@@ -1,6 +1,6 @@
 numpy
 pandas
-PuLP
+scipy 
 streamlit
 matplotlib
 pytest
