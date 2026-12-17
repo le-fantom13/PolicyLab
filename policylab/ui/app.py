@@ -8,6 +8,7 @@ import streamlit as st
 from policylab.data.csv_importer import CsvImporter
 from policylab.data.importer import DataImportError
 from policylab.data.json_importer import JsonImporter, problem_to_dict
+from policylab.data.repository import SQLiteRepository
 from policylab.evaluation.comparator import ScenarioComparator
 from policylab.evaluation.sensitivity import SensitivityAnalyzer
 from policylab.methods.weighting.ahp import AhpWeighting
@@ -17,10 +18,11 @@ from policylab.ui import helpers
 
 EXAMPLE_PATH = Path(__file__).resolve().parents[2] / "examples" / "sante.json"
 LP_DEFAULT_SCENARIOS = 3
+DATABASE_PATH = Path(__file__).resolve().parents[2] / "data" / "policylab.db"
 
 
 # ---------------------------------------------------------------- état
-
+DATABASE_PATH.parent.mkdir(parents=True, exist_ok=True)
 def init_state() -> None:
     defaults = {
         "problem": None,
@@ -32,6 +34,7 @@ def init_state() -> None:
         "pdf": None,
         "service": DecisionService(),
         "last_upload": None,
+        "repository": SQLiteRepository(DATABASE_PATH),
     }
     for key, value in defaults.items():
         st.session_state.setdefault(key, value)
